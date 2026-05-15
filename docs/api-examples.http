@@ -1,0 +1,39 @@
+### Health
+GET http://localhost:8082/actuator/health
+
+### List products
+GET http://localhost:8082/api/products
+
+### First request is slow because it simulates a database call
+GET http://localhost:8082/api/products/1
+
+### Second request is fast because Redis returns the cached value
+GET http://localhost:8082/api/products/1
+
+### Create product
+POST http://localhost:8082/api/products
+Content-Type: application/json
+
+{
+  "name": "Caching Masterclass",
+  "category": "Courses",
+  "price": 1299,
+  "stock": 9
+}
+
+### Update product and refresh cache
+PUT http://localhost:8082/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Docker Deep Dive",
+  "category": "Books",
+  "price": 899,
+  "stock": 10
+}
+
+### Clear all cached products
+DELETE http://localhost:8082/api/products/cache
+
+### Delete product and evict cache
+DELETE http://localhost:8082/api/products/1
